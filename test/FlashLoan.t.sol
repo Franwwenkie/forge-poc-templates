@@ -2,22 +2,22 @@
 pragma solidity ^0.8.13;
 
 import "forge-std/Test.sol";
-import "../src/flashloan/examples/FlashLoanExample.sol";
+import "../src/FlashLoanTemplate.sol";
 
 contract FlashLoanTest is Test {
     uint256 mainnetFork;
     string RPC_URL = vm.envString("RPC_URL");
 
-    FlashLoanExample public flashLoanExample;
+    FlashLoanTemplate public flashLoanTemplate;
 
     function setUp() public {
         mainnetFork = vm.createFork(RPC_URL);
         vm.selectFork(mainnetFork);
 
-        flashLoanExample = new FlashLoanExample();
+        flashLoanTemplate = new FlashLoanTemplate();
     }
 
     function testFlashLoan() public {
-        flashLoanExample.initiateAttack();
+        flashLoanTemplate.initiateAttack();
     }
 }
